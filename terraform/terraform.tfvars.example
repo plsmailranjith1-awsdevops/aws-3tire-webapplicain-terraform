@@ -1,0 +1,7 @@
+aws_region="ap-south-1"
+project_name="aws-3-tier-webapp"
+instance_type="t3.micro"
+db_instance_class="db.t3.micro"
+db_name="appdb"
+db_username="appuser"
+db_password="CHANGE_ME_USE_A_STRONG_PASSWORD"

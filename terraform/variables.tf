@@ -1,0 +1,1 @@
+variable "aws_region"{default="ap-south-1"} variable "project_name"{default="aws-3-tier-webapp"} variable "vpc_cidr"{default="10.20.0.0/16"} variable "instance_type"{default="t3.micro"} variable "db_instance_class"{default="db.t3.micro"} variable "db_name"{default="appdb"} variable "db_username"{default="appuser"} variable "db_password"{type=string,sensitive=true}
