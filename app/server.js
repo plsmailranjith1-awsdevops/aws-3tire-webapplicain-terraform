@@ -1,0 +1,4 @@
+const express=require("express"); const {Pool}=require("pg"); const app=express(); const port=process.env.PORT||3000;
+let pool=null;if(process.env.DB_HOST)pool=new Pool({host:process.env.DB_HOST,port:5432,database:process.env.DB_NAME,user:process.env.DB_USER,password:process.env.DB_PASSWORD,ssl:{rejectUnauthorized:false}});
+app.get("/",async(_req,res)=>{let db="not configured";if(pool){try{let r=await pool.query("SELECT NOW() AS t");db="connected: "+r.rows[0].t}catch(e){db="connection failed"}}res.send("<h1>AWS 3-Tier Web Application</h1><p>ALB -> EC2 -> RDS</p><p>DB: "+db+"</p><a href='/health'>health</a>")});
+app.get("/health",(_req,res)=>res.json({status:"healthy"}));app.listen(port,"0.0.0.0",()=>console.log("listening on "+port));

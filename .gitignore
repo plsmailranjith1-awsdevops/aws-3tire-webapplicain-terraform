@@ -4,3 +4,9 @@
 terraform.tfvars
 crash.log
 crash.*.log
+*.pem
+*.key
+.env
+node_modules/
+.vscode/
+.idea/
